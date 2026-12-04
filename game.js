@@ -1,21 +1,58 @@
-
 const canvas = document.querySelector("canvas");
 const ctx = canvas.getContext("2d");
-// canvas.width = 320;
-// canvas.height = 240;
-// canvas.style.background = "#ccc";
+
+// El canvas, fondo gris, ocupa toda la pantalla
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+ctx.fillStyle = "white";
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+//tamaño y position cuadrado
+const width = 250
+const height = 250
+let positionX = (canvas.width - width) / 2
+let positionY = (canvas.height - height)
+
+drawPlayer(positionX,positionY)
+
+leftMovement(positionX,positionY)
+
+//dibujo cuadrado
+function drawPlayer(pX,pY){
+  ctx.fillStyle = "red";
+  ctx.fillRect(pX, pY, width, height);
+}
+
+//Left movement
+function leftMovement(pX,pY) {
+  ctx.clearRect(pX, pY, width, height);
+  pX -= 2
+  drawPlayer(pX,pY)
+
+  requestAnimationFrame(() => leftMovement(pX, pY));
+}
 
 
-// ctx.fillStyle = "red";
 
-// const positionX = 50
-// const positionY = 50
+//AQUI ES LO QUE PLANTEAMOS EL OTRO DÍA.. LUEGO PODRÍAMOS HACER QUE CUANDO PRESIONAMOS LA TECLA, SUCEDA LO QUE ESTÁ ARRIBA 
+const keys = {};
 
-// const width = 250
-// const height = 250
+// {
+//   ArrowLeft: true;
+//   ArrowRight: true;
+// }
+
+window.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft") {
+    e.preventDefault();
+  }
+  keys[e.key] = true;
+  console.log(e.key)
+});
+
+console.log()
 
 
-// requestAnimationFrame
 
-ctx.fillRect(positionX, positionY, width, height);
+
 
