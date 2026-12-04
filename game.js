@@ -1,11 +1,40 @@
-
 const canvas = document.querySelector("canvas");
 const ctx = canvas.getContext("2d");
 
-// function leftMovement(){
+// El canvas, fondo gris, ocupa toda la pantalla
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+ctx.fillStyle = "white";
+ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-// }
+//tamaño y position cuadrado
+const width = 250
+const height = 250
+let positionX = (canvas.width - width) / 2
+let positionY = (canvas.height - height)
 
+drawPlayer(positionX,positionY)
+
+leftMovement(positionX,positionY)
+
+//dibujo cuadrado
+function drawPlayer(pX,pY){
+  ctx.fillStyle = "red";
+  ctx.fillRect(pX, pY, width, height);
+}
+
+//Left movement
+function leftMovement(pX,pY) {
+  ctx.clearRect(pX, pY, width, height);
+  pX -= 2
+  drawPlayer(pX,pY)
+
+  requestAnimationFrame(() => leftMovement(pX, pY));
+}
+
+
+
+//AQUI ES LO QUE PLANTEAMOS EL OTRO DÍA.. LUEGO PODRÍAMOS HACER QUE CUANDO PRESIONAMOS LA TECLA, SUCEDA LO QUE ESTÁ ARRIBA 
 const keys = {};
 
 // {
@@ -24,40 +53,6 @@ window.addEventListener("keydown", (e) => {
 console.log()
 
 
-// requestAnimationFrame
-
-// ctx.fillRect(positionX, positionY, width, height);
-
-//A PARTIR DE AQUÍ, LO QUE HABÍAMOS PUESTO EN MAIN POR ERROR
-
-const canvas = document.querySelector("canvas");
-const ctx = canvas.getContext("2d");
-//canvas.width = 320;
-//canvas.height = 240;
-//canvas.style.background = "#ccc";
-
-// El canvas ocupa toda la pantalla
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-
-// Fondo gris
-ctx.fillStyle = "#ccc";
-ctx.fillRect(0, 0, canvas.width, canvas.height);
 
 
 
-
-ctx.fillStyle = "red";
-
-
-const width = 250
-const height = 250
-
-const positionX = (canvas.width - width) / 2
-const positionY = (canvas.height - height)
-
-requestAnimationFrame
-
-ctx.fillRect(positionX, positionY, width, height);
-
-window.
