@@ -13,23 +13,30 @@ const height = 250
 let positionX = (canvas.width - width) / 2
 let positionY = (canvas.height - height)
 
-drawPlayer(positionX,positionY)
+drawPlayer(positionX, positionY)
 
-leftMovement(positionX,positionY)
+leftMovement(positionX, positionY)
 
 //dibujo cuadrado
-function drawPlayer(pX,pY){
+function drawPlayer(pX, pY) {
   ctx.fillStyle = "red";
   ctx.fillRect(pX, pY, width, height);
+  console.log(pX)
 }
 
 //Left movement
-function leftMovement(pX,pY) {
+function leftMovement(pX, pY) {
   ctx.clearRect(pX, pY, width, height);
-  pX -= 2
-  drawPlayer(pX,pY)
+  if (pX >= 1) {
+    pX -= 1
 
-  requestAnimationFrame(() => leftMovement(pX, pY));
+    drawPlayer(pX, pY)
+
+    requestAnimationFrame(() => leftMovement(pX, pY));
+  } else {
+    drawPlayer(pX, pY)
+  }
+
 }
 
 
