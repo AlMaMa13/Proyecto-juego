@@ -15,7 +15,7 @@ let positionY = (canvas.height - height)
 
 drawPlayer(positionX, positionY)
 
-leftMovement(positionX, positionY)
+// leftMovement(positionX, positionY) Comentado para que no se mueva automático nada más arrancar
 
 //dibujo cuadrado
 function drawPlayer(pX, pY) {
@@ -29,9 +29,7 @@ function leftMovement(pX, pY) {
   ctx.clearRect(pX, pY, width, height);
   if (pX >= 1) {
     pX -= 1
-
     drawPlayer(pX, pY)
-
     requestAnimationFrame(() => leftMovement(pX, pY));
   } else {
     drawPlayer(pX, pY)
@@ -54,7 +52,19 @@ window.addEventListener("keydown", (e) => {
     e.preventDefault();
   }
   keys[e.key] = true;
+  leftMovement(positionX, positionY)
   console.log(e.key)
+});
+
+
+// AQUÍ NECESITAMOS HACER QUE PARE DE MOVERSE Y QUE DIBUJE EL CUADRADO COMPLETO EN EL PUNTO DONDE ESTÉ AL SOLTAR LA TECLA.
+window.addEventListener("keyup", (e) => {
+  if (e.key === "ArrowLeft") {
+    e.preventDefault();
+  }
+  keys[e.key] = true;
+  drawPlayer(positionX, positionY)
+  console.log("HOLA")
 });
 
 console.log()
