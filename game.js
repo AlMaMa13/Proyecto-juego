@@ -8,8 +8,8 @@ ctx.fillStyle = "white";
 ctx.fillRect(0, 0, canvas.width, canvas.height);
 
 //tamaño y position cuadrado
-const width = 250
-const height = 250
+const width = 50
+const height = 50
 let positionX = (canvas.width - width) / 2
 let positionY = (canvas.height - height)
 
