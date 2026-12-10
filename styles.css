@@ -1,8 +1,8 @@
-* {
+/* * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
+} */
 
 html,
 body {
@@ -12,7 +12,7 @@ body {
     margin: 0;
 }
 
-.container {
+/* .container {
     display: flex;
     align-items: flex-end;
     justify-content: center;
@@ -25,4 +25,4 @@ canvas {
     width: 150px;
     height: 150px;
     background-color: black;
-}
+} */
