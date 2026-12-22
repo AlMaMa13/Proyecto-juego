@@ -21,8 +21,21 @@ drawPlayer(positionX, positionY)
 function drawPlayer(pX, pY) {
   ctx.fillStyle = "red";
   ctx.fillRect(pX, pY, width, height);
-  console.log(pX)
+  // console.log(pX)
 }
+
+
+//IDEA DE FUNCIÓN PARA MOVIMIENTO A DERECHA E IZQUIERDA
+// function lateralMovement() {
+//   ctx.clearRect(pX, pY, width, height);
+//   if (pX >= 1) {
+//     pX -= 1
+//     drawPlayer(pX, pY)
+//     requestAnimationFrame(() => lateralMovement(pX, pY));
+//   } else {
+//     drawPlayer(pX, pY)
+//   }
+// }
 
 //Left movement
 function leftMovement(pX, pY) {
@@ -37,23 +50,17 @@ function leftMovement(pX, pY) {
 
 }
 
-
-
 //AQUI ES LO QUE PLANTEAMOS EL OTRO DÍA.. LUEGO PODRÍAMOS HACER QUE CUANDO PRESIONAMOS LA TECLA, SUCEDA LO QUE ESTÁ ARRIBA 
 const keys = {};
 
-// {
-//   ArrowLeft: true;
-//   ArrowRight: true;
-// }
-
 window.addEventListener("keydown", (e) => {
+
   if (e.key === "ArrowLeft") {
     e.preventDefault();
+    // keys[e.key] = true;
+    leftMovement(positionX, positionY)
+    console.log(keys)
   }
-  keys[e.key] = true;
-  leftMovement(positionX, positionY)
-  console.log(e.key)
 });
 
 
@@ -61,13 +68,12 @@ window.addEventListener("keydown", (e) => {
 window.addEventListener("keyup", (e) => {
   if (e.key === "ArrowLeft") {
     e.preventDefault();
+    // keys[e.key] = false;
+    drawPlayer(positionX, positionY)
+    console.log("HOLA")
   }
-  keys[e.key] = true;
-  drawPlayer(positionX, positionY)
-  console.log("HOLA")
-});
 
-console.log()
+});
 
 
 
